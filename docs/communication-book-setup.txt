@@ -32,6 +32,7 @@ The server records who opened the school workspace (at most one such record
 per teacher/school/minute), saved/published a daily entry, changed contact info,
 or changed class records through the existing school save. This covers point,
 attendance, lesson, grading and roster updates saved in the school state.
+Submitted-work reviews are also attributed to the teacher in the staff history.
 Families see teacher names for their own class's updates, never staff-only
 workspace access events, private drafts, account email addresses or user UUIDs.
 No past access or editing history is fabricated. This is classroom attribution,

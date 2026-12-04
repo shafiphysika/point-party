@@ -1,11 +1,11 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const {JSDOM}=require('jsdom');
-function site(){
+function site(stubAccess=false){
  const dom=new JSDOM(fs.readFileSync('index.html','utf8'),{url:'http://localhost/',runScripts:'outside-only',pretendToBeVisual:true}),w=dom.window,ctx=dom.getInternalVMContext();
  w.matchMedia=()=>({matches:true,addEventListener(){}});w.scrollTo=()=>{};
  w.HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','');};w.HTMLDialogElement.prototype.close=function(){this.removeAttribute('open');};
  for(const s of w.document.querySelectorAll('script')){
-  if(s.src){const f=s.getAttribute('src').split('?')[0];if(/^https?:/.test(f)||f==='account-entry.js')continue;vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f});}
+  if(s.src){const f=s.getAttribute('src').split('?')[0];if(/^https?:/.test(f)||f==='account-entry.js')continue;if(stubAccess&&f==='communication-book.js')vm.runInContext('PW.loadAccess=async()=>{};',ctx);vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f});}
   else vm.runInContext(s.textContent.includes('PartyWorkspace.init()')?'render();':s.textContent,ctx);
  }
  return {dom,w,run:s=>vm.runInContext(s,ctx)};
@@ -42,5 +42,13 @@ test('a family response arriving after sign-out cannot put child records back on
  const h=site();try{
   h.run(`PW.online=true;PW.user={id:'parent',email:'parent@example.org'};CommunicationBook.ready=true;Portal.family={id:'link'};window.reply=null;PW.rpc=()=>new Promise(resolve=>reply=resolve);window.pending=CommunicationBook.loadFamily('link');CommunicationBook.clear();PW.authEpoch++;PW.online=false;reply({entries:[{classwork:'Private child data'}]});`);
   await h.run('pending');assert.equal(h.run('CommunicationBook.family'),null);
+ }finally{h.w.close();}
+});
+test('a delayed teacher profile from the previous account cannot replace the active teacher name',async()=>{
+ const h=site(true);try{
+  h.run(`PW.user={id:'teacher-a'};window.reply=null;PW.rpc=async(name)=>name==='pp_communication_version'?1:new Promise(resolve=>reply=resolve);window.pending=PW.loadAccess();`);
+  await new Promise(resolve=>setImmediate(resolve));
+  h.run(`PW.authEpoch++;PW.user={id:'teacher-b'};CommunicationBook.profile={name:'Teacher B'};reply({name:'Teacher A'});`);
+  await h.run('pending');assert.equal(h.run('CommunicationBook.profile.name'),'Teacher B');
  }finally{h.w.close();}
 });

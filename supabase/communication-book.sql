@@ -137,8 +137,18 @@ begin
 end;$$;
 drop trigger if exists pp_log_class_changes on public.pp_school_state;
 create trigger pp_log_class_changes after update of data on public.pp_school_state for each row execute function public.pp_log_class_changes();
+create or replace function public.pp_log_work_review() returns trigger language plpgsql security definer set search_path='' as $$
+begin
+ if auth.uid() is not null and public.pp_has_class(new.school_id,new.class_id) and public.pp_can_school(new.school_id,'activities')
+  and (new.score,new.maximum,new.feedback) is distinct from (old.score,old.maximum,old.feedback) then
+  insert into public.pp_teacher_activity(school_id,class_id,actor,teacher_name,action) values(new.school_id,new.class_id,auth.uid(),public.pp_teacher_label(auth.uid()),'reviewed_work');
+ end if;
+ return new;
+end;$$;
+drop trigger if exists pp_log_work_review on public.pp_submissions;
+create trigger pp_log_work_review after update on public.pp_submissions for each row execute function public.pp_log_work_review();
 do $$declare fn regprocedure;begin
- for fn in select p.oid::regprocedure from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname in ('pp_teacher_label','pp_communication_version','pp_teacher_session','pp_set_teacher_name','pp_record_teacher_visit','pp_save_communication_entry','pp_save_class_contact','pp_communication_data','pp_class_communication_feed','pp_family_communication','pp_log_class_changes') loop
+ for fn in select p.oid::regprocedure from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname in ('pp_teacher_label','pp_communication_version','pp_teacher_session','pp_set_teacher_name','pp_record_teacher_visit','pp_save_communication_entry','pp_save_class_contact','pp_communication_data','pp_class_communication_feed','pp_family_communication','pp_log_class_changes','pp_log_work_review') loop
   execute format('revoke all on function %s from public,anon,authenticated',fn);
  end loop;
 end;$$;

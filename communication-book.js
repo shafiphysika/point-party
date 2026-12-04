@@ -34,8 +34,8 @@
    return `<section class="book-line"><div><h3>💬 School LINE information</h3>${url?`<p>${esc(contact.line_name||'School LINE contact')}</p><a class="btn go" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Add school on LINE ↗</a><p class="note">Open the link or scan the QR code in LINE to add the account or join the class group.</p>`:'<p>Your school has not added a LINE contact for this class yet. Ask your teacher for the correct account or group.</p>'}<p class="note">Daily updates are available here. Automatic LINE messages will be connected later.</p></div>${url?`<div class="book-line-qr">${qrSvg(url)}</div>`:''}</section>`;
   },
   activity(rows=[],staff=false){
-   const labels={opened_school:'Opened the school workspace',updated_class:'Updated class records',published_entry:'Published the daily communication book',saved_draft:'Saved a private draft',updated_contacts:'Updated class contact information'};
-   const visible=rows.filter(a=>staff||!['opened_school','saved_draft'].includes(a.action));
+   const labels={opened_school:'Opened the school workspace',updated_class:'Updated class records',published_entry:'Published the daily communication book',saved_draft:'Saved a private draft',updated_contacts:'Updated class contact information',reviewed_work:'Reviewed submitted work'};
+   const visible=rows.filter(a=>staff||['published_entry','updated_contacts','updated_class'].includes(a.action));
    return `<details class="book-activity"><summary>${staff?'Teacher access & activity':'Teacher updates'}</summary>${visible.map(a=>`<p><b>${esc(a.teacher_name)}</b> · ${esc(labels[a.action]||'Updated class information')}<br><small>${esc(new Date(a.occurred_at).toLocaleString())}</small></p>`).join('')||'<p>No recorded teacher updates yet.</p>'}</details>`;
   },
   familyPanel(){

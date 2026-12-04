@@ -52,6 +52,11 @@ test('communication book protects families, rejects impersonation, and records t
   await rpc('pp_save_school($1,$2,$3)',[school,open.revision,open.data]);
   staff=await rpc('pp_class_communication_feed($1,$2)',[school,'starter']);
   assert.ok(staff.activity.some(a=>a.action==='updated_class'&&a.teacher_name.includes('Ms. Lin')));
+  await db.exec('reset role');
+  const work=(await q("insert into pp_submissions(school_id,class_id,seat,lesson_id,user_id,body) values($1,'starter',1,'homework',$2,'My work') returning id",[school,parent])).rows[0].id;
+  await as(teacher);await rpc('pp_review_work($1,$2,$3,$4)',[work,8,10,'Good reading']);
+  staff=await rpc('pp_class_communication_feed($1,$2)',[school,'starter']);
+  assert.ok(staff.activity.some(a=>a.action==='reviewed_work'&&a.teacher_name.includes('Ms. Lin')));
   await as(admin);await rpc("pp_review_member($1,'revoked')",[member]);await rpc('pp_revoke_family($1)',[link]);
   await as(teacher);await assert.rejects(rpc('pp_class_communication_feed($1,$2)',[school,'starter']),/CLASS_ACCESS_REQUIRED/);
   await as(parent);await assert.rejects(rpc('pp_family_communication($1)',[link]),/LINK_REQUIRED/);
