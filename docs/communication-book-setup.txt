@@ -1,0 +1,55 @@
+Daily communication book, LINE contact information and teacher attribution
+
+This update adds a daily communication-book area to the student/parent portal
+and the teacher overview. Each dated entry includes level, textbook, classwork,
+homework, an optional due date, and notes/events. Teachers can prepare drafts
+and publish entries to the linked families of that class.
+
+Activate the database features:
+1. In the existing school Supabase project, apply supabase/communication-book.sql
+   once, after the existing password-accounts, source-access, family-accounts
+   and class-access migrations. It is safe to rerun this new migration.
+2. Refresh approvals or sign out and back in. No new account or password is needed.
+3. Under My account, save your teacher display name. Published updates show the
+   display name and the stable account identifier together. Old entries keep
+   the name recorded at the time; no historical teacher authors are invented.
+4. Open a school and class, then Overview or Student & parent portal. Activities
+   permission is required to save/publish daily entries. An empty class can be
+   prepared before students are linked.
+5. Admins, or teachers with invitation permission for that class, can save its
+   class teacher, textbook, LINE account/group name and HTTPS LINE link.
+6. Sign in as a linked parent/student. Choose the child, then check dated
+   classwork, homework, due dates, reminders, teacher updates, and the LINE link.
+
+LINE information only:
+This update does not send messages, subscribe families, link LINE identities,
+or install a Messaging API bot. The button opens the saved LINE account/group
+link. The QR is generated locally from that same link. Automatic after-class
+LINE delivery remains deferred. Never put channel tokens or passwords in this form.
+
+Teacher activity:
+The server records who opened the school workspace (at most one such record
+per teacher/school/minute), saved/published a daily entry, changed contact info,
+or changed class records through the existing school save. This covers point,
+attendance, lesson, grading and roster updates saved in the school state.
+Families see teacher names for their own class's updates, never staff-only
+workspace access events, private drafts, account email addresses or user UUIDs.
+No past access or editing history is fabricated. This is classroom attribution,
+not a replacement for the authentication provider's sign-in/security logs.
+
+Verification:
+npm ci --ignore-scripts
+npm test
+
+Database tests run the actual migration in PGlite PostgreSQL and check teacher
+permissions, class/family isolation, revocation, draft privacy, actor attribution,
+stale revisions, invalid LINE URLs, and denied direct table access. UI tests
+exercise the complete script sequence with jsdom, including the existing app.
+Live Supabase deployment and visual Chrome verification are still separate
+checks; local browser access was unavailable in the implementation session.
+
+Existing development dependency audit:
+The upstream package lock has an undici advisory through the jsdom test stack.
+These development packages are not loaded by the published website. This change
+adds no package dependencies and the DOM tests do not fetch remote resources.
+Dependency maintenance is separate from this classroom feature update.

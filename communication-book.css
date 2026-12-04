@@ -1,0 +1,16 @@
+.book-family>h2,.book-teacher>h2{margin-bottom:12px}
+.book-entry{margin:16px 0;padding:16px;border:1px solid var(--line);border-left:5px solid var(--leaf);border-radius:12px;background:var(--surface)}
+.book-entry>summary{cursor:pointer;padding:4px 0;font-weight:700}
+.book-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.book-columns section{background:var(--soft);padding:14px;border-radius:10px;overflow-wrap:anywhere}
+.book-columns h3{font-size:1.05rem;margin-bottom:10px}
+.book-author{font-size:.85rem;color:var(--muted);overflow-wrap:anywhere}
+.book-due{font-weight:800}
+.book-line{display:flex;gap:24px;align-items:center;background:var(--soft);border-radius:14px;padding:18px;margin:20px 0;overflow-wrap:anywhere}
+.book-line>div:first-child{flex:1;min-width:0}.book-line-qr{background:white;padding:10px;flex:none;width:160px}.book-line-qr svg{display:block;width:100%;height:auto}
+.book-activity{margin:16px 0}.book-activity summary{font-weight:800;cursor:pointer}.book-activity p{border-bottom:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}
+.teacher-session{font-size:.82rem;font-weight:800;color:var(--ink);overflow-wrap:anywhere}
+.book-family>select{max-width:100%;margin:8px 0}
+.book-message{overflow-wrap:anywhere}
+@media(max-width:800px){.book-columns{grid-template-columns:1fr}.book-line{align-items:flex-start;flex-direction:column}.book-line-qr{width:150px}}
+@media print{.book-teacher form,.book-teacher [data-book],.book-line,.teacher-session{display:none}.book-entry{break-inside:avoid}}
