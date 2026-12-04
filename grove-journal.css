@@ -1,0 +1,140 @@
+/* Grove Journal: a readable family journal with Lollipop colour and playful learning. */
+:root{--journal-green:#28664d;--journal-rose:#a63c64;--journal-blue:#275a8b;--journal-mint:#e4f2e8;--journal-pink:#fce5ed;--journal-yellow:#fff0bd;--journal-sky:#e7f0fc}
+body:not(.account-locked){
+ --canvas:#faf8f1;--surface:#fffefb;--soft:#f1f4eb;--ink:#253b31;--muted:#596c60;--line:#dce4d8;
+ --side:#eaf1e5;--side-ink:#284b3a;--side-muted:#566e5b;--side-hi:#dbeada;--brand:#ffd166;--brand-ink:#473900;
+ --leaf:#28664d;--sea:#275a8b;--pink:#a63c64;--red:#b83838;--sun:#ffd166;
+ --shadow:0 3px 12px #29493608;--press:0 3px 0 #284b3a12;
+ background:var(--canvas);color:var(--ink);background-image:none;animation:none;
+}
+body:not(.account-locked) .app{grid-template-columns:224px minmax(0,1fr)}
+body:not(.account-locked) .side{background:var(--side);border-right:1px solid var(--line);box-shadow:none;padding:24px 12px 16px}
+body:not(.account-locked) .brand{color:var(--side-ink);padding:0 8px 24px;text-shadow:none;animation:none}
+body:not(.account-locked) .brand b{animation:none;text-shadow:none;letter-spacing:-.03em}
+body:not(.account-locked) .brand .logo{background:var(--journal-yellow);box-shadow:none;border-radius:14px 14px 5px 14px}
+body:not(.account-locked) .side .sbtn{color:var(--side-ink);border-radius:10px;box-shadow:none}
+body:not(.account-locked) .side .sbtn:hover{background:var(--surface)!important}
+body:not(.account-locked) .side .sbtn.on{background:var(--surface);color:var(--journal-green);box-shadow:0 2px 5px #29493608}
+body:not(.account-locked) .side .sbtn.on:before{background:var(--journal-rose);width:3px}
+body:not(.account-locked) .side .cbtn,body:not(.account-locked) .side .nav-section{border-color:var(--line)}
+body:not(.account-locked) .side :is(.sync,.group,.nav-section summary){color:var(--side-muted)}
+body:not(.account-locked) .side .class-heading button{background:var(--surface);color:var(--journal-green)}
+body:not(.account-locked) .schoolbar{background:var(--surface);border-color:var(--line);padding:12px 28px}
+body:not(.account-locked) .schoolbar select{background:var(--soft)!important;color:var(--ink)!important}
+body:not(.account-locked) .schoolbar .account-btn{background:var(--journal-mint);color:var(--journal-green)}
+body:not(.account-locked) .teacher-session{background:var(--journal-yellow);color:var(--ink);padding:5px 10px;border-radius:8px}
+body:not(.account-locked) .topbar{padding:24px 28px 16px}
+body:not(.account-locked) .tb-title h1{color:var(--ink)!important;font-size:1.85rem;letter-spacing:-.025em}
+body:not(.account-locked) .tb-title p{color:var(--muted)}
+body:not(.account-locked) main{padding:0 28px 40px}
+body:not(.account-locked) :is(.panel,.school-card,.material-card,.lesson-item,.learning-routine article){background:var(--surface);border-color:var(--line);border-radius:16px;box-shadow:var(--shadow)}
+body:not(.account-locked) .panel{padding:24px;margin-bottom:20px}
+body:not(.account-locked) :is(.panel h2,.panel h3){color:var(--ink)}
+body:not(.account-locked) .panel .lead{color:var(--muted)}
+body:not(.account-locked) .btn{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:var(--press);min-height:40px}
+body:not(.account-locked) .btn.go{background:var(--journal-green);border-color:var(--journal-green);color:#fff;box-shadow:0 3px 0 #1b4935}
+body:not(.account-locked) .btn.go:hover:not(:disabled){background:#1f533e!important;box-shadow:0 4px 0 #173f2e!important}
+body:not(.account-locked) .btn:hover:not(:disabled){box-shadow:0 4px 0 #29493618!important}
+body:not(.account-locked) .btn.brand{background:var(--journal-yellow);color:#473900;border-color:#edda9b;padding:8px 14px}
+body:not(.account-locked) .btn.dark{background:var(--journal-green)!important;color:#fff!important}
+body:not(.account-locked) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){background:var(--surface);border:1px solid var(--line);border-radius:9px;color:var(--ink);box-shadow:none;max-width:100%}
+body:not(.account-locked) textarea{font-family:var(--body);font-size:1rem}
+body:not(.account-locked) input[type=checkbox]{accent-color:var(--journal-green)}
+body:not(.account-locked) :focus-visible{outline:3px solid var(--journal-blue);outline-offset:3px}
+body:not(.account-locked) .role-pill{background:var(--journal-yellow);color:#66500c}
+body:not(.account-locked) .mnav button.on{background:var(--journal-green);color:#fff;border-color:var(--journal-green)}
+/* Keep the illustrated world small enough for the journal to remain the main event. */
+body:not(.account-locked) #view .world-trail{background:var(--journal-mint);color:var(--journal-green);border:1px solid var(--line);border-radius:18px;min-height:132px;padding:20px 24px;margin-bottom:20px;gap:20px;box-shadow:none;perspective:none}
+body:not(.account-locked) .world-trail .world-copy{min-width:0}
+body:not(.account-locked) .world-trail .world-copy h2{color:var(--journal-green);font-size:1.5rem}
+body:not(.account-locked) .world-trail .world-copy :is(p,small){color:#466b56}
+body:not(.account-locked) .world-trail .world-illustration{width:140px;height:110px;flex:0 0 140px;transform:none}
+body:not(.account-locked) .world-trail img.world-kids{width:155px;height:115px;left:-8px;top:0;object-fit:contain;filter:none}
+body:not(.account-locked) .world-trail .world-play{background:var(--journal-yellow);color:#614b0d;border:1px solid #e5d49c;box-shadow:none}
+body:not(.account-locked) .world-scenery{opacity:.3}
+body:not(.account-locked) .scene-motif{font-size:24px;right:0}
+body:not(.account-locked) .party-banner{background:var(--journal-yellow);color:#5c480c;border-color:#ebd99e;border-radius:16px}
+body:not(.account-locked) .portal-stats{gap:12px}
+/* Legacy classroom themes use important fills; this layer is the active theme. */
+body:not(.account-locked) .portal-stats>div{border:0;background:var(--journal-mint)!important;box-shadow:none;border-radius:12px}
+body:not(.account-locked) .portal-stats>div:nth-child(2){background:var(--journal-pink)!important}
+body:not(.account-locked) .portal-stats>div:nth-child(3){background:var(--journal-sky)!important}
+body:not(.account-locked) .portal-stats>div:nth-child(4){background:var(--journal-yellow)!important}
+body:not(.account-locked) .portal-stats b{display:block;color:var(--ink);text-shadow:none}
+/* Family journal: dated pages on the left, school and LINE contact on the right. */
+body:not(.account-locked) .book-family{padding:0;overflow:hidden}
+.journal-welcome{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px;background:var(--journal-mint);border-bottom:1px solid var(--line)}
+.journal-welcome small,.journal-label{font-size:.72rem;letter-spacing:.1em;font-weight:800;color:var(--journal-green)}
+.journal-welcome h2{font-size:1.65rem;margin:8px 0}
+.journal-welcome p{margin:6px 0;font-size:.95rem}
+.journal-friend{position:relative;display:grid;place-items:center;flex:0 0 76px;height:82px;background:var(--journal-yellow);border-radius:44% 44% 36% 36%;font-size:2.8rem;transform:rotate(5deg);box-shadow:0 5px 0 #decf9633}
+.journal-friend>span{position:absolute;right:-7px;top:-10px;color:var(--journal-rose);font-size:1.6rem}
+.journal-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:24px;padding:24px}
+.journal-pages,.journal-rail{min-width:0}.journal-pages>select{display:block;width:100%;margin:8px 0 20px;padding:10px}
+.journal-pages>label{font-size:.85rem;font-weight:800}.journal-pages>.note{margin-top:0}
+.journal-class{background:var(--journal-yellow);padding:18px;border-radius:12px;overflow-wrap:anywhere}
+.journal-class h3{margin:8px 0}.journal-class p{font-size:.88rem;margin-bottom:0}
+.journal-rail .book-line{display:block;background:var(--journal-sky);padding:18px;margin:16px 0;border-radius:12px}
+.journal-rail .book-line h3{font-size:1.05rem}.journal-rail .book-line p{font-size:.85rem}
+.journal-rail .book-line .btn{width:100%;justify-content:center}
+.journal-rail .book-line-qr{width:132px;max-width:100%;margin:16px auto 0;border-radius:8px}
+.journal-rail .book-activity{padding:16px 0;font-size:.85rem}
+body:not(.account-locked) .book-entry{border:1px solid var(--line);padding:20px;margin:0 0 16px;border-radius:12px;background:var(--surface)}
+.book-entry>summary{color:var(--journal-green);padding:4px 0 12px;font-size:1rem}
+.book-entry .book-author{font-size:.8rem;margin:4px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.book-family .book-columns{grid-template-columns:1fr;gap:12px}
+.book-columns section:nth-child(1){background:var(--journal-mint)}
+.book-columns section:nth-child(2){background:var(--journal-pink)}
+.book-columns section:nth-child(3){background:var(--journal-yellow)}
+.book-columns section{padding:16px;border-radius:10px;color:var(--ink)}
+.book-columns h3{font-family:var(--body);font-size:.95rem;font-weight:800;margin:0 0 8px}
+.book-columns p{font-size:.95rem;margin:0;line-height:1.65}
+.book-columns .book-due{display:inline-block;margin-top:12px;background:var(--surface);padding:4px 8px;border-radius:6px;font-size:.8rem}
+.journal-empty{padding:24px;background:var(--soft);border-radius:12px;color:var(--muted)}
+body:not(.account-locked) .book-teacher{border-top:4px solid var(--journal-green)}
+.book-teacher .portal-form{max-width:none;background:var(--soft);padding:20px;border-radius:12px}
+.book-teacher #bookClasswork{border-left:4px solid var(--journal-green)}
+.book-teacher #bookHomework{border-left:4px solid var(--journal-rose)}
+.book-teacher #bookReminders{border-left:4px solid #a57813}
+.book-student .journal-welcome{background:var(--journal-pink)}
+.book-student .journal-friend{background:var(--journal-mint)}
+.book-student .book-entry{border-radius:18px}
+/* Colour belongs to learning activities; the reading surfaces stay calm. */
+body:not(.account-locked) .card{background:var(--journal-mint)!important;border:1px solid #c8dfcd!important;border-radius:20px;box-shadow:0 4px 0 #cbdfce,0 7px 14px #29493608!important}
+body:not(.account-locked) .card:nth-child(4n+2){background:var(--journal-pink)!important;border-color:#efd0dd!important;box-shadow:0 4px 0 #efd0dd!important}
+body:not(.account-locked) .card:nth-child(4n+3){background:var(--journal-yellow)!important;border-color:#ebd99e!important;box-shadow:0 4px 0 #ebd99e!important}
+body:not(.account-locked) .card:nth-child(4n){background:var(--journal-sky)!important;border-color:#d0dff1!important;box-shadow:0 4px 0 #d0dff1!important}
+body:not(.account-locked) .card .pts{color:var(--journal-green);background:var(--surface);box-shadow:none}
+body:not(.account-locked) .learning-hero{background:var(--journal-mint)!important;border-color:var(--line)!important;box-shadow:none!important}
+body:not(.account-locked) .learning-hero :is(h2,p){color:var(--ink)}
+body:not(.account-locked) .family-qr{background:var(--journal-sky);border-radius:16px}
+/* The same warm journal palette welcomes teachers and families at sign-in. */
+body.account-locked{background:#f7f4e9;background-image:radial-gradient(ellipse at 12% 25%,#fce5ed 0,transparent 45%),radial-gradient(ellipse at 90% 70%,#e4f2e8 0,transparent 45%);padding:36px 20px}
+#accountEntry{width:min(100%,960px);display:grid;grid-template-columns:1fr 1fr;background:#fffefb;border:1px solid #dce4d8;border-radius:24px;box-shadow:0 12px 40px #2949360c;color:#253b31;overflow:hidden}
+#accountEntry:after{display:none}
+#accountEntry .clay-scenery,#accountEntry .clay-mobile-kids{display:none}
+#accountEntry .entry-art{padding:32px;background:#e4f2e8;justify-content:center}
+#accountEntry .entry-brand{color:#28664d;font-size:21px;margin-bottom:28px}
+#accountEntry .entry-art h1{color:#253b31;font-size:38px;animation:none;text-shadow:none}
+#accountEntry .entry-art>p{color:#52675a;font-size:16px}
+#accountEntry .clay-heart{color:#a63c64;font-size:30px;animation:none}
+#accountEntry .clay-portrait{width:280px;max-width:100%;margin:16px auto 0}
+#accountEntry .entry-panel{margin:0;padding:40px 32px;background:#fffefb;border-radius:0;box-shadow:none;display:grid;align-items:center}
+#accountEntry .entry-form h2{color:#253b31;text-align:left;font-size:28px}
+#accountEntry .entry-form>p,#accountEntry .entry-form label{color:#52675a;text-align:left;font-size:14px}
+#accountEntry .entry-form input{background:#fffefb;border:1px solid #bdcdbf;border-radius:10px;box-shadow:none;color:#253b31;font-size:16px}
+#accountEntry .entry-form input:focus{outline-color:#28664d;border-color:#28664d}
+#accountEntry .entry-form form>.btn{background:#28664d;border:0;border-radius:10px;box-shadow:0 3px 0 #1b4935;text-shadow:none;font-size:16px;color:white}
+#accountEntry .entry-form form>.btn:hover:not(:disabled){background:#1f533e;box-shadow:0 4px 0 #1b4935}
+#accountEntry .entry-form>[data-entry=family]{background:#fce5ed;color:#80304c;border:1px solid #efd0dd;border-radius:10px;box-shadow:none;font-size:14px}
+#accountEntry .entry-form :is(details,.entry-retry){color:#28664d;border-color:#dce4d8;font-size:13px}
+@media(min-width:1100px){body:has(.book-family):not(.account-locked) #view>.world-trail{display:none}}
+@media(max-width:1100px){.journal-layout{grid-template-columns:minmax(0,1fr) 200px;gap:16px;padding:20px}}
+@media(max-width:900px){body:not(.account-locked) .app{grid-template-columns:1fr}body:not(.account-locked) .side{display:none}body:not(.account-locked) .topbar,body:not(.account-locked) .schoolbar{padding:16px 20px}body:not(.account-locked) main{padding:0 20px 32px}.journal-layout{grid-template-columns:minmax(0,1fr) 210px}.classsel{display:block}}
+@media(max-width:700px){.journal-layout{grid-template-columns:1fr;padding:16px}.journal-welcome{padding:20px;gap:12px}.journal-welcome h2{font-size:1.4rem}.journal-friend{flex-basis:56px;height:64px;font-size:2.1rem}.journal-rail{display:grid;grid-template-columns:1fr 1fr;gap:16px}.journal-rail .book-line{margin:0}.journal-rail .book-activity{grid-column:1/-1}.book-teacher .portal-form{padding:16px}.book-columns{grid-template-columns:1fr}body:not(.account-locked) .panel{padding:18px}body:not(.account-locked) .book-family{padding:0}#accountEntry{grid-template-columns:1fr;max-width:480px}#accountEntry .entry-art{padding:24px}#accountEntry .entry-brand{margin-bottom:12px;font-size:18px}#accountEntry .entry-art h1{font-size:28px}#accountEntry .entry-art>p{font-size:14px}#accountEntry .clay-portrait{width:155px;margin:8px auto 0}#accountEntry .entry-panel{padding:28px 24px}#accountEntry .entry-form h2{font-size:25px}}
+@media(max-width:440px){body:not(.account-locked) main{padding:0 12px 24px}body:not(.account-locked) .topbar,body:not(.account-locked) .schoolbar{padding:12px}.journal-rail{grid-template-columns:1fr}.journal-welcome{padding:16px}.journal-welcome h2{font-size:1.25rem}.book-entry{padding:14px!important}.journal-welcome .journal-friend{flex-basis:44px;height:52px;font-size:1.7rem}body:not(.account-locked) #view .world-trail{padding:16px;gap:10px}body:not(.account-locked) .world-trail .world-illustration{width:80px;height:85px;flex-basis:80px}body:not(.account-locked) .world-trail img.world-kids{width:95px;height:85px}body:not(.account-locked) .world-trail .world-copy h2{font-size:1.25rem}.journal-welcome p{font-size:.85rem}body.account-locked{padding:16px 12px}#accountEntry .entry-panel{padding:24px 20px}.portal-stats{grid-template-columns:1fr 1fr}}
+@media(pointer:coarse){body:not(.account-locked) :is(.btn,.sbtn,.mnav button,select){min-height:44px}body:not(.account-locked) :is(input,textarea,select){font-size:16px}}
+@media(prefers-reduced-motion:no-preference){.journal-friend:hover{animation:journal-hello .6s ease both}.book-student .journal-friend{animation:journal-hello .6s ease both}@keyframes journal-hello{35%{transform:translateY(-8px) rotate(-6deg)}70%{transform:translateY(-2px) rotate(6deg)}}}
+body.v-paused .journal-friend{animation:none!important}
+.toast:not(.show){visibility:hidden}
+@media print{body:not(.account-locked) .book-family{border:0}.journal-layout{display:block}.journal-welcome{background:none}.journal-friend,.journal-rail{display:none}.book-columns section{background:none;border-bottom:1px solid #aaa}.book-entry{box-shadow:none!important}}
