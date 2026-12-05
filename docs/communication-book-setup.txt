@@ -21,11 +21,12 @@ Activate the database features:
 6. Sign in as a linked parent/student. Choose the child, then check dated
    classwork, homework, due dates, reminders, teacher updates, and the LINE link.
 
-LINE information only:
-This update does not send messages, subscribe families, link LINE identities,
-or install a Messaging API bot. The button opens the saved LINE account/group
-link. The QR is generated locally from that same link. Automatic after-class
-LINE delivery remains deferred. Never put channel tokens or passwords in this form.
+LINE contact and automatic updates:
+The class contact button and QR open the saved account/group link. They do not
+subscribe a parent. The separate LINE daily-updates feature connects each parent
+privately to the school's Official Account after explicit consent. Follow
+docs/line-daily-updates.md to configure the channel, verify its webhook, and enable
+sending. Never put channel tokens or passwords in the class contact form.
 
 Teacher activity:
 The server records who opened the school workspace (at most one such record

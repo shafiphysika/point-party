@@ -1,0 +1,7 @@
+.line-connect{margin-top:16px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--journal-mint,var(--soft));overflow-wrap:anywhere}
+.line-connect h3{font-size:1.05rem}.line-connect p,.line-connect label{font-size:.85rem;line-height:1.6}
+.line-connect .btn{margin:6px 0;justify-content:center}.line-connect form{display:grid;gap:10px}
+.line-code{display:block;word-break:break-all;background:var(--surface);padding:12px;border-radius:8px;font-size:.85rem;user-select:all}
+.line-message{font-size:.9rem;overflow-wrap:anywhere}#lineAdminPanel>select,#lineAdminPanel>input{display:block;width:100%;max-width:700px;padding:10px;margin:8px 0 16px}
+#lineAdminPanel details{margin-top:20px;padding:16px;background:var(--soft);border-radius:12px}#lineAdminPanel summary{font-weight:800;cursor:pointer}
+@media print{.line-connect,#lineAdminPanel{display:none}}

@@ -20,7 +20,7 @@ test('family home shows dated classwork, homework, teacher names and a working L
   assert.match(panel.textContent,/Due 2026-12-05/);assert.match(panel.textContent,/Ms. Lin · @teacher405/);
   assert.equal(panel.querySelector('a').href,'https://lin.ee/Lollipop');assert.ok(panel.querySelector('.book-line-qr svg'));
   assert.equal(h.w.document.querySelector('#communicationEntryForm'),null);assert.equal(h.w.document.querySelector('#communicationContactForm'),null);
-  assert.doesNotMatch(panel.textContent,/Private staff/);assert.match(panel.textContent,/Automatic LINE messages will be connected later/);
+  assert.doesNotMatch(panel.textContent,/Private staff/);assert.match(panel.textContent,/Parents can connect private LINE updates/);
  }finally{h.w.close();}
 });
 test('teacher header identifies the signed-in account, and daily entry submission uses its class scope',async()=>{

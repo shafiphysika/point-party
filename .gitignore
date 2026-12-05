@@ -7,3 +7,4 @@ node_modules/
 work/
 
 .npm-cache/
+supabase/.temp/
